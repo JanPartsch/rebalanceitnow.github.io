@@ -233,7 +233,10 @@
 
     $$('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
     $$('[data-i18n-html]').forEach((node) => { node.innerHTML = t(node.dataset.i18nHtml); });
-    $$('[data-i18n-label]').forEach((node) => { node.setAttribute('aria-label', t(node.dataset.i18nLabel)); });
+    $$('[data-i18n-label]').forEach((node) => { 
+      node.setAttribute('aria-label', t(node.dataset.i18nLabel));
+      if (node.title) node.title = t(node.dataset.i18nLabel);
+    });
     $$('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === state.lang));
     });

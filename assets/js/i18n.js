@@ -19,7 +19,7 @@
     'action.reset': 'Reset',
     'action.addPosition': 'Add position',
     'action.addAsset': 'Add asset',
-    'action.copyAssets': 'Copy assets from step 1',
+    'action.copyAssets': 'Copy assets from step 2',
     'action.normalize': 'Scale to 100%',
     'confirm.reset': 'Delete all positions, weights and settings?',
     'confirm.example': 'Replace your current entries with the example portfolio?',
@@ -28,7 +28,7 @@
     'current.title': 'Current Allocation',
     'current.desc': 'Market value of each position, e.g. as shown in your brokerage account.',
     'target.title': 'Desired Allocation',
-    'target.desc': 'Target share of each asset. Assets from step 1 that are missing here are sold completely.',
+    'target.desc': 'Target share of each asset. Assets from step 2 that are missing here are sold completely.',
 
     'col.asset': 'Asset',
     'col.value': 'Market value',
@@ -64,7 +64,7 @@
     'result.title': 'Result',
     'result.desc': 'Updated automatically whenever you change an entry.',
     'kpi.current': 'Current value',
-    'kpi.currentNote': 'Total of step 1',
+    'kpi.currentNote': 'Total of step 2',
     'kpi.cashFlow': 'Deposit / withdrawal',
     'kpi.cashFlowNote': 'From the settings',
     'kpi.fees': 'Trading costs',
@@ -89,7 +89,7 @@
     'trades.balance': 'Cash balance',
     'trades.opening': 'Opening balance (deposit / withdrawal)',
     'trades.closing': 'Total and closing balance',
-    'trades.note': 'Amounts exclude fees. A purchase requires the amount plus fee in cash, a sale yields the amount minus fee. To get the number of units, divide the amount by the current price.',
+    'trades.note': 'Amounts exclude fees. A purchase requires the amount plus fee in cash, a sale yields the amount minus fee.',
     'order.buy': 'Buy',
     'order.sell': 'Sell',
 
@@ -114,7 +114,7 @@
     'asset.cash': 'Uninvested cash',
     'unit.pp': 'pp',
 
-    'notice.empty': 'Enter at least one position in step 1 (or a deposit) and at least one asset in step 2 to calculate the trades.',
+    'notice.empty': 'Enter at least one position in step 2 (or a deposit) and at least one asset in step 3 to calculate the trades.',
     'notice.weights': 'The desired weights add up to {sum}. They need to total exactly 100% before the trades can be calculated.',
     'notice.unnamed': 'Rows without an asset name are ignored ({n}).',
     'notice.duplicate': '“{name}” is listed more than once. The entries are combined.',
@@ -133,13 +133,15 @@
       '<li><strong>Minimum order size:</strong> orders below the minimum are dropped. That position keeps its current value and the remaining assets are balanced among each other according to their target weights.</li>' +
       '</ol>' +
       '<p><strong>Buy only:</strong> the deposit less fees is invested in the assets that are furthest below their target. They are topped up until all purchased assets are equally close to their target. Since nothing is sold, the result can still differ from the desired allocation.</p>' +
-      '<p>The tool does not consider taxes, exchange rates or fractional units.</p>',
+      '<p>The tool does not consider taxes or exchange rates.</p>',
 
     'footer.copyright': '© 2026 Jan Partsch. Created and maintained by Jan Partsch.',
     'footer.privacy': 'All entries are stored locally in your browser and are never transmitted.',
     'footer.font': 'Typeface: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Disclaimer',
-    'disclaimer.text': 'The results are estimates and not investment advice.',
+    'disclaimer.advice': 'The results are estimates and do not constitute investment, tax or legal advice, nor a recommendation to buy or sell any financial instrument.',
+    'disclaimer.liability': 'All information and calculations are provided without guarantee. No liability is accepted for their accuracy, completeness or timeliness. To the extent permitted by law, any liability for losses or damages arising from the use of this website is excluded.',
+    'disclaimer.risk': 'Investments involve risks, including the loss of the capital invested. You are solely responsible for your investment decisions. Please check all figures before placing an order and seek professional advice if in doubt.',
     'noscript': 'This calculator requires JavaScript. Please enable it in your browser settings.'
   };
 
@@ -161,7 +163,7 @@
     'action.reset': 'Zurücksetzen',
     'action.addPosition': 'Position hinzufügen',
     'action.addAsset': 'Asset hinzufügen',
-    'action.copyAssets': 'Assets aus Schritt 1 übernehmen',
+    'action.copyAssets': 'Assets aus Schritt 2 übernehmen',
     'action.normalize': 'Auf 100 % skalieren',
     'confirm.reset': 'Alle Positionen, Gewichtungen und Einstellungen löschen?',
     'confirm.example': 'Aktuelle Eingaben durch das Beispielportfolio ersetzen?',
@@ -170,7 +172,7 @@
     'current.title': 'Aktuelle Allokation',
     'current.desc': 'Marktwert jeder Position, z. B. laut Depotübersicht Ihrer Bank.',
     'target.title': 'Wunsch-Allokation',
-    'target.desc': 'Zielanteil jedes Assets. Assets aus Schritt 1, die hier fehlen, werden vollständig verkauft.',
+    'target.desc': 'Zielanteil jedes Assets. Assets aus Schritt 2, die hier fehlen, werden vollständig verkauft.',
 
     'col.asset': 'Asset',
     'col.value': 'Marktwert',
@@ -206,7 +208,7 @@
     'result.title': 'Ergebnis',
     'result.desc': 'Wird bei jeder Änderung automatisch aktualisiert.',
     'kpi.current': 'Aktueller Wert',
-    'kpi.currentNote': 'Summe aus Schritt 1',
+    'kpi.currentNote': 'Summe aus Schritt 2',
     'kpi.cashFlow': 'Einzahlung / Entnahme',
     'kpi.cashFlowNote': 'Aus den Einstellungen',
     'kpi.fees': 'Transaktionskosten',
@@ -231,7 +233,7 @@
     'trades.balance': 'Kontostand',
     'trades.opening': 'Anfangsbestand (Einzahlung / Entnahme)',
     'trades.closing': 'Summe und Endbestand',
-    'trades.note': 'Beträge verstehen sich ohne Gebühren. Ein Kauf benötigt Betrag plus Gebühr an Liquidität, ein Verkauf erlöst Betrag minus Gebühr. Die Stückzahl ergibt sich aus Betrag geteilt durch den aktuellen Kurs.',
+    'trades.note': 'Beträge verstehen sich ohne Gebühren. Ein Kauf benötigt Betrag plus Gebühr an Liquidität, ein Verkauf erlöst Betrag minus Gebühr.',
     'order.buy': 'Kauf',
     'order.sell': 'Verkauf',
 
@@ -256,7 +258,7 @@
     'asset.cash': 'Nicht investiertes Guthaben',
     'unit.pp': 'PP',
 
-    'notice.empty': 'Erfassen Sie mindestens eine Position in Schritt 1 (oder eine Einzahlung) und mindestens ein Asset in Schritt 2, um die Trades zu berechnen.',
+    'notice.empty': 'Erfassen Sie mindestens eine Position in Schritt 2 (oder eine Einzahlung) und mindestens ein Asset in Schritt 3, um die Trades zu berechnen.',
     'notice.weights': 'Die Gewichtungen ergeben {sum}. Sie müssen genau 100 % ergeben, bevor die Trades berechnet werden können.',
     'notice.unnamed': 'Zeilen ohne Asset-Namen werden ignoriert ({n}).',
     'notice.duplicate': '„{name}“ ist mehrfach erfasst. Die Einträge werden zusammengefasst.',
@@ -275,13 +277,15 @@
       '<li><strong>Mindestordergröße:</strong> Orders unter dem Minimum entfallen. Die Position behält ihren aktuellen Wert, die übrigen Assets werden im Verhältnis ihrer Zielgewichtungen untereinander ausgeglichen.</li>' +
       '</ol>' +
       '<p><strong>Nur kaufen:</strong> Die Einzahlung abzüglich Gebühren fließt in die Assets, die am weitesten unter ihrem Ziel liegen. Sie werden aufgefüllt, bis alle gekauften Assets gleich nah an ihrem Ziel liegen. Da nichts verkauft wird, kann das Ergebnis weiterhin von der Wunsch-Allokation abweichen.</p>' +
-      '<p>Steuern, Wechselkurse und Stückelung werden nicht berücksichtigt.</p>',
+      '<p>Steuern und Wechselkurse werden nicht berücksichtigt.</p>',
 
     'footer.copyright': '© 2026 Jan Partsch. Erstellt und gepflegt von Jan Partsch.',
     'footer.privacy': 'Alle Eingaben werden lokal in Ihrem Browser gespeichert und niemals übertragen.',
     'footer.font': 'Schrift: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Haftungsausschluss',
-    'disclaimer.text': 'Die Ergebnisse sind Schätzungen und keine Anlageberatung.',
+    'disclaimer.advice': 'Die Ergebnisse sind Schätzungen und keine Anlageberatung. Sie stellen auch keine Steuer- oder Rechtsberatung und keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten dar.',
+    'disclaimer.liability': 'Alle Angaben und Berechnungen erfolgen ohne Gewähr. Für ihre Richtigkeit, Vollständigkeit und Aktualität wird keine Haftung übernommen. Soweit gesetzlich zulässig, ist die Haftung für Schäden und Verluste ausgeschlossen, die aus der Nutzung dieser Webseite entstehen.',
+    'disclaimer.risk': 'Geldanlagen sind mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Für Ihre Anlageentscheidungen sind Sie selbst verantwortlich. Bitte prüfen Sie alle Angaben, bevor Sie eine Order aufgeben, und holen Sie im Zweifel fachkundigen Rat ein.',
     'noscript': 'Dieser Rechner benötigt JavaScript. Bitte aktivieren Sie es in den Browsereinstellungen.'
   };
 
