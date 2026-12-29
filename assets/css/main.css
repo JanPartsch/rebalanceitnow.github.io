@@ -9,11 +9,10 @@
 :root {
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --navy-800: #0d274d;
-  --blue-700: #084a8f;
-  --blue-600: #0b5cad;
-  --blue-100: #dceafa;
-  --blue-50: #eef5fd;
+  --brand: #1450d2;
+  --blue-700: #0f3fa8;
+  --blue-600: var(--brand);
+  --blue-50: #eef3fe;
 
   --gray-0: #ffffff;
   --gray-50: #f6f7f9;
@@ -44,7 +43,7 @@
 
   --radius: 4px;
   --radius-sm: 2px;
-  --focus: 0 0 0 3px rgba(11, 92, 173, 0.25);
+  --focus: 0 0 0 3px rgba(20, 80, 210, 0.25);
   --gap: 24px;
 }
 
@@ -53,11 +52,10 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --navy-800: #2a5a94;
-    --blue-700: #8cc4fb;
-    --blue-600: #5aa9f5;
-    --blue-100: #1d3a5a;
-    --blue-50: #172a40;
+    --brand: #2f66e6;
+    --blue-700: #a9c5ff;
+    --blue-600: #6f9dff;
+    --blue-50: #18264a;
 
     --gray-0: #141c26;
     --gray-50: #0d131b;
@@ -80,7 +78,7 @@
     --asset-2: #5d76b5;
     --asset-3: #8271b8;
 
-    --focus: 0 0 0 3px rgba(90, 169, 245, 0.35);
+    --focus: 0 0 0 3px rgba(111, 157, 255, 0.35);
   }
 
   :root[data-theme="dark"] .brand__logo--light {
@@ -255,7 +253,7 @@ select {
 }
 
 .switch button[aria-pressed="true"] {
-  background: var(--navy-800);
+  background: var(--brand);
   color: #ffffff;
 }
 
@@ -435,7 +433,7 @@ select {
   height: 24px;
   margin-top: 1px;
   border-radius: 50%;
-  background: var(--navy-800);
+  background: var(--brand);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -1203,7 +1201,7 @@ select {
 }
 
 .disclaimer p {
-  margin-top: 2px;
+  margin-top: 6px;
 }
 
 /* Responsive */
@@ -1315,10 +1313,6 @@ select {
 }
 
 @media (max-width: 640px) {
-  .switch__text {
-    display: none;
-  }
-
   .trades-table thead {
     display: none;
   }

@@ -7,8 +7,8 @@
   <meta name="description" content="Calculate the buy and sell orders needed to bring an investment portfolio back to its target allocation, including trading costs.">
   <meta name="author" content="Jan Partsch">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="96x96">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/favicon.png?v=2" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/main.css">
@@ -44,11 +44,11 @@
       </a>
       <div class="topbar__controls">
         <div class="switch" role="group" aria-label="Appearance" data-i18n-label="app.theme">
-          <button type="button" data-theme-option="light" aria-pressed="true" aria-label="Light mode" data-i18n-label="theme.light">
-            <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg><span class="switch__text" data-i18n="theme.light">Light mode</span>
+          <button type="button" data-theme-option="light" aria-pressed="true" aria-label="Light mode" title="Light mode" data-i18n-label="theme.light">
+            <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
           </button>
-          <button type="button" data-theme-option="dark" aria-pressed="false" aria-label="Dark mode" data-i18n-label="theme.dark">
-            <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg><span class="switch__text" data-i18n="theme.dark">Dark mode</span>
+          <button type="button" data-theme-option="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-label="theme.dark">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
           </button>
         </div>
         <div class="switch" role="group" aria-label="Language" data-i18n-label="app.language">
@@ -87,84 +87,9 @@
 
   <main class="container layout">
     <div class="layout__input">
-      <section class="card" aria-labelledby="current-title">
-        <header class="card__header">
-          <span class="step" aria-hidden="true">1</span>
-          <div>
-            <h2 id="current-title" data-i18n="current.title">Current Allocation</h2>
-            <p class="card__desc" data-i18n="current.desc">Market value of each position, e.g. as shown in your brokerage account.</p>
-          </div>
-        </header>
-        <table class="entry-table">
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="col.asset">Asset</th>
-              <th scope="col" class="num col-value"><span data-i18n="col.value">Market value</span> (<span data-currency>EUR</span>)</th>
-              <th scope="col" class="col-action"><span class="sr-only" data-i18n="col.actions">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody id="current-rows"></tbody>
-          <tfoot>
-            <tr>
-              <th scope="row" data-i18n="table.total">Total</th>
-              <td class="num" id="current-total"></td>
-              <td></td>
-            </tr>
-          </tfoot>
-        </table>
-        <div class="card__actions">
-          <button type="button" class="btn btn--ghost" data-action="add-current">
-            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span data-i18n="action.addPosition">Add position</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="target-title">
-        <header class="card__header">
-          <span class="step" aria-hidden="true">2</span>
-          <div>
-            <h2 id="target-title" data-i18n="target.title">Desired Allocation</h2>
-            <p class="card__desc" data-i18n="target.desc">Target share of each asset. Assets from step 1 that are missing here are sold completely.</p>
-          </div>
-        </header>
-        <table class="entry-table">
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="col.asset">Asset</th>
-              <th scope="col" class="num col-value"><span data-i18n="col.weight">Asset weight</span> (%)</th>
-              <th scope="col" class="col-action"><span class="sr-only" data-i18n="col.actions">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody id="target-rows"></tbody>
-          <tfoot>
-            <tr>
-              <th scope="row" data-i18n="table.sum">Sum</th>
-              <td class="num" id="weight-total"></td>
-              <td></td>
-            </tr>
-          </tfoot>
-        </table>
-        <div class="weight-check">
-          <div class="meter"><div class="meter__bar" id="weight-meter"></div></div>
-          <p class="weight-check__status" id="weight-status" aria-live="polite"></p>
-        </div>
-        <datalist id="asset-names"></datalist>
-        <div class="card__actions">
-          <button type="button" class="btn btn--ghost" data-action="add-target">
-            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span data-i18n="action.addAsset">Add asset</span>
-          </button>
-          <button type="button" class="btn btn--ghost" data-action="copy-assets">
-            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="action.copyAssets">Copy assets from step 1</span>
-          </button>
-          <button type="button" class="btn btn--ghost" data-action="normalize">
-            <svg class="icon" aria-hidden="true"><use href="#i-percent"></use></svg><span data-i18n="action.normalize">Scale to 100%</span>
-          </button>
-        </div>
-      </section>
-
       <section class="card" aria-labelledby="settings-title">
         <header class="card__header">
-          <span class="step" aria-hidden="true">3</span>
+          <span class="step" aria-hidden="true">1</span>
           <div>
             <h2 id="settings-title" data-i18n="settings.title">Settings</h2>
             <p class="card__desc" data-i18n="settings.desc">Parameters that are applied to the calculation.</p>
@@ -243,6 +168,81 @@
           </div>
         </div>
       </section>
+
+      <section class="card" aria-labelledby="current-title">
+        <header class="card__header">
+          <span class="step" aria-hidden="true">2</span>
+          <div>
+            <h2 id="current-title" data-i18n="current.title">Current Allocation</h2>
+            <p class="card__desc" data-i18n="current.desc">Market value of each position, e.g. as shown in your brokerage account.</p>
+          </div>
+        </header>
+        <table class="entry-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="col.asset">Asset</th>
+              <th scope="col" class="num col-value"><span data-i18n="col.value">Market value</span> (<span data-currency>EUR</span>)</th>
+              <th scope="col" class="col-action"><span class="sr-only" data-i18n="col.actions">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="current-rows"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" data-i18n="table.total">Total</th>
+              <td class="num" id="current-total"></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="card__actions">
+          <button type="button" class="btn btn--ghost" data-action="add-current">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span data-i18n="action.addPosition">Add position</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="target-title">
+        <header class="card__header">
+          <span class="step" aria-hidden="true">3</span>
+          <div>
+            <h2 id="target-title" data-i18n="target.title">Desired Allocation</h2>
+            <p class="card__desc" data-i18n="target.desc">Target share of each asset. Assets from step 2 that are missing here are sold completely.</p>
+          </div>
+        </header>
+        <table class="entry-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="col.asset">Asset</th>
+              <th scope="col" class="num col-value"><span data-i18n="col.weight">Asset weight</span> (%)</th>
+              <th scope="col" class="col-action"><span class="sr-only" data-i18n="col.actions">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="target-rows"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" data-i18n="table.sum">Sum</th>
+              <td class="num" id="weight-total"></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="weight-check">
+          <div class="meter"><div class="meter__bar" id="weight-meter"></div></div>
+          <p class="weight-check__status" id="weight-status" aria-live="polite"></p>
+        </div>
+        <datalist id="asset-names"></datalist>
+        <div class="card__actions">
+          <button type="button" class="btn btn--ghost" data-action="add-target">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span data-i18n="action.addAsset">Add asset</span>
+          </button>
+          <button type="button" class="btn btn--ghost" data-action="copy-assets">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="action.copyAssets">Copy assets from step 2</span>
+          </button>
+          <button type="button" class="btn btn--ghost" data-action="normalize">
+            <svg class="icon" aria-hidden="true"><use href="#i-percent"></use></svg><span data-i18n="action.normalize">Scale to 100%</span>
+          </button>
+        </div>
+      </section>
     </div>
 
     <div class="layout__result">
@@ -309,7 +309,9 @@
     </div>
     <section class="container disclaimer" aria-labelledby="disclaimer-title">
       <h2 id="disclaimer-title" data-i18n="disclaimer.title">Disclaimer</h2>
-      <p data-i18n="disclaimer.text">The results are estimates and not investment advice.</p>
+      <p data-i18n="disclaimer.advice">The results are estimates and do not constitute investment, tax or legal advice, nor a recommendation to buy or sell any financial instrument.</p>
+      <p data-i18n="disclaimer.liability">All information and calculations are provided without guarantee. No liability is accepted for their accuracy, completeness or timeliness. To the extent permitted by law, any liability for losses or damages arising from the use of this website is excluded.</p>
+      <p data-i18n="disclaimer.risk">Investments involve risks, including the loss of the capital invested. You are solely responsible for your investment decisions. Please check all figures before placing an order and seek professional advice if in doubt.</p>
     </section>
   </footer>
 </body>
