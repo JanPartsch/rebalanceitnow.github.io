@@ -134,7 +134,7 @@
       '<p><strong>Buy only:</strong> the deposit less fees is invested in the assets that are furthest below their target. They are topped up until all purchased assets are equally close to their target. Since nothing is sold, the result can still differ from the desired allocation.</p>' +
       '<p>The tool does not consider taxes or exchange rates.</p>',
 
-    'footer.copyright': '© 2026 Jan Partsch. Created and maintained by Jan Partsch.',
+    'footer.copyright': '© 2027 Jan Partsch.',
     'footer.privacy': 'All entries are stored locally in your browser and are never transmitted.',
     'footer.font': 'Typeface: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Disclaimer',
@@ -277,7 +277,7 @@
       '<p><strong>Nur kaufen:</strong> Die Einzahlung abzüglich Gebühren fließt in die Assets, die am weitesten unter ihrem Ziel liegen. Sie werden aufgefüllt, bis alle gekauften Assets gleich nah an ihrem Ziel liegen. Da nichts verkauft wird, kann das Ergebnis weiterhin von der Wunsch-Allokation abweichen.</p>' +
       '<p>Steuern und Wechselkurse werden nicht berücksichtigt.</p>',
 
-    'footer.copyright': '© 2026 Jan Partsch. Erstellt und gepflegt von Jan Partsch.',
+    'footer.copyright': '© 2027 Jan Partsch.',
     'footer.privacy': 'Alle Eingaben werden lokal in Ihrem Browser gespeichert und niemals übertragen.',
     'footer.font': 'Schrift: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Haftungsausschluss',
