@@ -1166,11 +1166,10 @@ select {
 }
 
 .footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
+  display: grid;
+  gap: 4px;
   padding-top: 20px;
-  padding-bottom: 20px;
+  padding-bottom: 0;
 }
 
 .footer__copyright {
