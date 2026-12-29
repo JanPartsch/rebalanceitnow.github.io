@@ -71,6 +71,13 @@
     };
   }
 
+  function exampleState(lang = DEFAULT_LANG, currency = defaultSettings().currency) {
+    return sanitizeState(Object.assign({}, EXAMPLE, {
+      lang,
+      settings: Object.assign({}, EXAMPLE.settings, { currency })
+    }));
+  }
+
   function finiteNumber(value, fallback = 0) {
     const number = Number(value);
     return Number.isFinite(number) ? number : fallback;
@@ -121,11 +128,12 @@
     };
   }
 
+  // The first visit starts with the example. After a reset the empty state is stored and kept.
   function loadState() {
     try {
-      return sanitizeState(JSON.parse(localStorage.getItem(STORAGE_KEY))) || defaultState();
+      return sanitizeState(JSON.parse(localStorage.getItem(STORAGE_KEY))) || exampleState();
     } catch (error) {
-      return defaultState();
+      return exampleState();
     }
   }
 
@@ -682,11 +690,7 @@
 
   function loadExample() {
     if (hasEntries() && !window.confirm(t('confirm.example'))) return;
-    const example = sanitizeState(Object.assign({}, EXAMPLE, {
-      lang: state.lang,
-      settings: Object.assign({}, EXAMPLE.settings, { currency: state.settings.currency })
-    }));
-    state = example;
+    state = exampleState(state.lang, state.settings.currency);
     renderAll();
   }
 
