@@ -25,7 +25,7 @@
       const dash = Math.max(length - gap, 0.5);
       const circle =
         `<circle class="donut__slice" data-index="${index}" tabindex="0" cx="${mid}" cy="${mid}" r="${RADIUS}"` +
-        ` stroke="${slice.color}" stroke-dasharray="${dash.toFixed(3)} ${(CIRCUMFERENCE - dash).toFixed(3)}"` +
+        ` style="stroke:${slice.color}" stroke-dasharray="${dash.toFixed(3)} ${(CIRCUMFERENCE - dash).toFixed(3)}"` +
         ` stroke-dashoffset="${(-offset).toFixed(3)}"` +
         ` data-label="${escape(slice.label)}" data-share="${escape(slice.shareText)}" data-value="${escape(slice.valueText)}">` +
         `<title>${escape(`${slice.label}: ${slice.shareText} · ${slice.valueText}`)}</title></circle>`;
