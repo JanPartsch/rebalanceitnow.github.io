@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'rebalanceit.v1';
+  const DEFAULT_LANG = 'en';
   const LOCALES = { en: 'en-US', de: 'de-DE' };
   const CURRENCIES = ['EUR', 'CHF', 'USD', 'GBP'];
   const MODES = ['full', 'buy'];
@@ -50,13 +51,9 @@
     return Object.assign({ id: nextId++ }, fields);
   }
 
-  function browserLanguage() {
-    return (navigator.language || 'en').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en';
-  }
-
   function defaultSettings() {
     return {
-      currency: 'EUR',
+      currency: 'CHF',
       mode: 'full',
       cashFlow: 0,
       fixedFee: 0,
@@ -65,7 +62,7 @@
     };
   }
 
-  function defaultState(lang = browserLanguage()) {
+  function defaultState(lang = DEFAULT_LANG) {
     return {
       lang,
       current: [createRow({ name: '', value: 0 })],
@@ -86,7 +83,7 @@
   function sanitizeState(raw) {
     if (!raw || typeof raw !== 'object') return null;
 
-    const lang = raw.lang in LOCALES ? raw.lang : browserLanguage();
+    const lang = raw.lang in LOCALES ? raw.lang : DEFAULT_LANG;
     const rows = (list, field) => (Array.isArray(list) ? list : [])
       .filter((row) => row && typeof row === 'object')
       .map((row) => createRow({

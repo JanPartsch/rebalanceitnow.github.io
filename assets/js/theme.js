@@ -3,20 +3,20 @@
   'use strict';
 
   const STORAGE_KEY = 'rebalanceit.theme';
+  const DEFAULT_THEME = 'dark';
   const BAR_COLORS = { light: '#ffffff', dark: '#141c26' };
-  const system = global.matchMedia('(prefers-color-scheme: dark)');
   const listeners = [];
-  let chosen = null;
+  let theme = DEFAULT_THEME;
 
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored in BAR_COLORS) chosen = stored;
+    if (stored in BAR_COLORS) theme = stored;
   } catch (error) {
-    // Storage can be unavailable in private mode; the system setting is used instead.
+    // Storage can be unavailable in private mode; the default is used instead.
   }
 
   function get() {
-    return chosen || (system.matches ? 'dark' : 'light');
+    return theme;
   }
 
   function apply() {
@@ -25,17 +25,16 @@
     listeners.forEach((listener) => listener());
   }
 
-  function set(theme) {
-    chosen = theme;
+  function set(next) {
+    theme = next;
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch (error) {
       // The choice then only applies until the page is closed.
     }
     apply();
   }
 
-  system.addEventListener('change', apply);
   apply();
 
   global.Theme = { get, set, onChange: (listener) => listeners.push(listener) };

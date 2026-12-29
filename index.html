@@ -6,16 +6,16 @@
   <title>rebalanceItnow</title>
   <meta name="description" content="Calculate the buy and sell orders needed to bring an investment portfolio back to its target allocation, including trading costs.">
   <meta name="author" content="Jan Partsch">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#141c26">
   <link rel="icon" href="assets/img/favicon.png?v=2" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="assets/js/theme.js?v=2"></script>
+  <script src="assets/js/theme.js?v=3"></script>
   <link rel="stylesheet" href="assets/css/main.css?v=2">
   <script src="assets/js/i18n.js?v=2" defer></script>
   <script src="assets/js/rebalance.js?v=2" defer></script>
   <script src="assets/js/donut.js?v=2" defer></script>
-  <script src="assets/js/app.js?v=2" defer></script>
+  <script src="assets/js/app.js?v=3" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
@@ -44,10 +44,10 @@
       </a>
       <div class="topbar__controls">
         <div class="switch" role="group" aria-label="Appearance" data-i18n-label="app.theme">
-          <button type="button" data-theme-option="light" aria-pressed="true" aria-label="Light mode" title="Light mode" data-i18n-label="theme.light">
+          <button type="button" data-theme-option="light" aria-pressed="false" aria-label="Light mode" title="Light mode" data-i18n-label="theme.light">
             <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
           </button>
-          <button type="button" data-theme-option="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-label="theme.dark">
+          <button type="button" data-theme-option="dark" aria-pressed="true" aria-label="Dark mode" title="Dark mode" data-i18n-label="theme.dark">
             <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
           </button>
         </div>
@@ -99,7 +99,7 @@
               <label class="field__label" for="setting-currency" data-i18n="settings.currency">Currency</label>
               <select class="input select" id="setting-currency" aria-describedby="hint-currency">
                 <option value="EUR">EUR (€)</option>
-                <option value="CHF">CHF</option>
+                <option value="CHF" selected>CHF</option>
                 <option value="USD">USD ($)</option>
                 <option value="GBP">GBP (£)</option>
               </select>
@@ -132,7 +132,7 @@
               <label class="field__label" for="setting-cashFlow" data-i18n="settings.cashFlow">Deposit / withdrawal</label>
               <div class="input-group">
                 <input class="input input--number" id="setting-cashFlow" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="hint-cashFlow">
-                <span class="input-group__addon" data-currency>EUR</span>
+                <span class="input-group__addon" data-currency>CHF</span>
               </div>
               <p class="field__hint" id="hint-cashFlow" data-i18n="settings.cashFlowHint">Positive: new money to invest. Negative: amount to take out of the portfolio.</p>
             </div>
@@ -140,7 +140,7 @@
               <label class="field__label" for="setting-minTrade" data-i18n="settings.minTrade">Minimum order size</label>
               <div class="input-group">
                 <input class="input input--number" id="setting-minTrade" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="hint-minTrade">
-                <span class="input-group__addon" data-currency>EUR</span>
+                <span class="input-group__addon" data-currency>CHF</span>
               </div>
               <p class="field__hint" id="hint-minTrade" data-i18n="settings.minTradeHint">Orders below this amount are skipped and the asset stays unchanged. 0 means no minimum.</p>
             </div>
@@ -151,7 +151,7 @@
               <label class="field__label" for="setting-fixedFee" data-i18n="settings.fixedFee">Fixed fee per order</label>
               <div class="input-group">
                 <input class="input input--number" id="setting-fixedFee" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="hint-fixedFee">
-                <span class="input-group__addon" data-currency>EUR</span>
+                <span class="input-group__addon" data-currency>CHF</span>
               </div>
               <p class="field__hint" id="hint-fixedFee" data-i18n="settings.fixedFeeHint">Flat amount your broker charges for every order.</p>
             </div>
@@ -179,7 +179,7 @@
           <thead>
             <tr>
               <th scope="col" data-i18n="col.asset">Asset</th>
-              <th scope="col" class="num col-value"><span data-i18n="col.value">Market value</span> (<span data-currency>EUR</span>)</th>
+              <th scope="col" class="num col-value"><span data-i18n="col.value">Market value</span> (<span data-currency>CHF</span>)</th>
               <th scope="col" class="col-action"><span class="sr-only" data-i18n="col.actions">Actions</span></th>
             </tr>
           </thead>
