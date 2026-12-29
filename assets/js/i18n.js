@@ -11,22 +11,21 @@
     'theme.dark': 'Dark mode',
 
     'page.title': 'Rebalancing Calculator',
-    'page.lead': 'Enter your current positions and your desired allocation. The calculator determines the orders required to reach the target and takes trading costs into account. Your data is stored in this browser only.',
+    'page.lead': 'Enter your current assets and your desired allocation. The calculator determines the orders required to reach the target and takes trading costs into account.',
 
     'action.example': 'Load example',
     'action.export': 'Export',
     'action.import': 'Import',
     'action.reset': 'Reset',
-    'action.addPosition': 'Add position',
     'action.addAsset': 'Add asset',
     'action.copyAssets': 'Copy assets from step 2',
     'action.normalize': 'Scale to 100%',
-    'confirm.reset': 'Delete all positions, weights and settings?',
+    'confirm.reset': 'Delete all assets, weights and settings?',
     'confirm.example': 'Replace your current entries with the example portfolio?',
     'error.import': 'The selected file could not be read. Please choose a file that was exported by this tool.',
 
     'current.title': 'Current Allocation',
-    'current.desc': 'Market value of each position, e.g. as shown in your brokerage account.',
+    'current.desc': 'Market value of each asset, e.g. as shown in your brokerage account.',
     'target.title': 'Desired Allocation',
     'target.desc': 'Target share of each asset. Assets from step 2 that are missing here are sold completely.',
 
@@ -59,7 +58,7 @@
     'settings.percentFee': 'Variable fee per order',
     'settings.percentFeeHint': 'Percentage of the order amount, e.g. commission or spread.',
     'settings.minTrade': 'Minimum order size',
-    'settings.minTradeHint': 'Orders below this amount are skipped and the position stays unchanged. 0 means no minimum.',
+    'settings.minTradeHint': 'Orders below this amount are skipped and the asset stays unchanged. 0 means no minimum.',
 
     'result.title': 'Result',
     'result.desc': 'Updated automatically whenever you change an entry.',
@@ -99,10 +98,10 @@
     'chart.target': 'Desired',
     'chart.after': 'After rebalancing',
     'chart.total': 'Total',
-    'chart.positions': '{n} positions',
-    'chart.empty': 'No positions',
+    'chart.assets': '{n} assets',
+    'chart.empty': 'No assets',
 
-    'details.title': 'Position Details',
+    'details.title': 'Asset Details',
     'details.desc': 'Deviation = share after rebalancing − target share, in percentage points (pp).',
     'col.currentValue': 'Current value',
     'col.currentShare': 'Current share',
@@ -114,7 +113,7 @@
     'asset.cash': 'Uninvested cash',
     'unit.pp': 'pp',
 
-    'notice.empty': 'Enter at least one position in step 2 (or a deposit) and at least one asset in step 3 to calculate the trades.',
+    'notice.empty': 'Enter at least one asset in step 2 (or a deposit) and at least one asset in step 3 to calculate the trades.',
     'notice.weights': 'The desired weights add up to {sum}. They need to total exactly 100% before the trades can be calculated.',
     'notice.unnamed': 'Rows without an asset name are ignored ({n}).',
     'notice.duplicate': '“{name}” is listed more than once. The entries are combined.',
@@ -130,7 +129,7 @@
       '<li><strong>Target value</strong> of an asset = value after rebalancing × target weight.</li>' +
       '<li><strong>Order amount</strong> = target value − current value. A positive amount is a purchase, a negative amount a sale.</li>' +
       '<li><strong>Fee</strong> per order = fixed fee + variable fee × order amount.</li>' +
-      '<li><strong>Minimum order size:</strong> orders below the minimum are dropped. That position keeps its current value and the remaining assets are balanced among each other according to their target weights.</li>' +
+      '<li><strong>Minimum order size:</strong> orders below the minimum are dropped. That asset keeps its current value and the remaining assets are balanced among each other according to their target weights.</li>' +
       '</ol>' +
       '<p><strong>Buy only:</strong> the deposit less fees is invested in the assets that are furthest below their target. They are topped up until all purchased assets are equally close to their target. Since nothing is sold, the result can still differ from the desired allocation.</p>' +
       '<p>The tool does not consider taxes or exchange rates.</p>',
@@ -155,22 +154,21 @@
     'theme.dark': 'Dunkler Modus',
 
     'page.title': 'Rebalancing-Rechner',
-    'page.lead': 'Erfassen Sie Ihre aktuellen Positionen und Ihre Wunsch-Allokation. Der Rechner ermittelt die nötigen Orders und berücksichtigt dabei Transaktionskosten. Ihre Daten werden ausschließlich in diesem Browser gespeichert.',
+    'page.lead': 'Erfassen Sie Ihre aktuellen Assets und Ihre Wunsch-Allokation. Der Rechner ermittelt die nötigen Orders und berücksichtigt dabei Transaktionskosten.',
 
     'action.example': 'Beispiel laden',
     'action.export': 'Exportieren',
     'action.import': 'Importieren',
     'action.reset': 'Zurücksetzen',
-    'action.addPosition': 'Position hinzufügen',
     'action.addAsset': 'Asset hinzufügen',
     'action.copyAssets': 'Assets aus Schritt 2 übernehmen',
     'action.normalize': 'Auf 100 % skalieren',
-    'confirm.reset': 'Alle Positionen, Gewichtungen und Einstellungen löschen?',
+    'confirm.reset': 'Alle Assets, Gewichtungen und Einstellungen löschen?',
     'confirm.example': 'Aktuelle Eingaben durch das Beispielportfolio ersetzen?',
     'error.import': 'Die gewählte Datei konnte nicht gelesen werden. Bitte wählen Sie eine Datei, die mit diesem Tool exportiert wurde.',
 
     'current.title': 'Aktuelle Allokation',
-    'current.desc': 'Marktwert jeder Position, z. B. laut Depotübersicht Ihrer Bank.',
+    'current.desc': 'Marktwert jedes Assets, z. B. laut Depotübersicht Ihrer Bank.',
     'target.title': 'Wunsch-Allokation',
     'target.desc': 'Zielanteil jedes Assets. Assets aus Schritt 2, die hier fehlen, werden vollständig verkauft.',
 
@@ -203,7 +201,7 @@
     'settings.percentFee': 'Variable Gebühr pro Order',
     'settings.percentFeeHint': 'Prozentsatz des Orderbetrags, z. B. Provision oder Spread.',
     'settings.minTrade': 'Mindestordergröße',
-    'settings.minTradeHint': 'Orders unter diesem Betrag entfallen, die Position bleibt unverändert. 0 bedeutet kein Minimum.',
+    'settings.minTradeHint': 'Orders unter diesem Betrag entfallen, das Asset bleibt unverändert. 0 bedeutet kein Minimum.',
 
     'result.title': 'Ergebnis',
     'result.desc': 'Wird bei jeder Änderung automatisch aktualisiert.',
@@ -243,10 +241,10 @@
     'chart.target': 'Wunsch',
     'chart.after': 'Nach Rebalancing',
     'chart.total': 'Gesamt',
-    'chart.positions': '{n} Positionen',
-    'chart.empty': 'Keine Positionen',
+    'chart.assets': '{n} Assets',
+    'chart.empty': 'Keine Assets',
 
-    'details.title': 'Positionsdetails',
+    'details.title': 'Asset-Details',
     'details.desc': 'Abweichung = Anteil nach Rebalancing − Zielanteil, in Prozentpunkten (PP).',
     'col.currentValue': 'Aktueller Wert',
     'col.currentShare': 'Anteil aktuell',
@@ -258,7 +256,7 @@
     'asset.cash': 'Nicht investiertes Guthaben',
     'unit.pp': 'PP',
 
-    'notice.empty': 'Erfassen Sie mindestens eine Position in Schritt 2 (oder eine Einzahlung) und mindestens ein Asset in Schritt 3, um die Trades zu berechnen.',
+    'notice.empty': 'Erfassen Sie mindestens ein Asset in Schritt 2 (oder eine Einzahlung) und mindestens ein Asset in Schritt 3, um die Trades zu berechnen.',
     'notice.weights': 'Die Gewichtungen ergeben {sum}. Sie müssen genau 100 % ergeben, bevor die Trades berechnet werden können.',
     'notice.unnamed': 'Zeilen ohne Asset-Namen werden ignoriert ({n}).',
     'notice.duplicate': '„{name}“ ist mehrfach erfasst. Die Einträge werden zusammengefasst.',
@@ -274,7 +272,7 @@
       '<li><strong>Zielwert</strong> eines Assets = Wert nach Rebalancing × Zielgewichtung.</li>' +
       '<li><strong>Orderbetrag</strong> = Zielwert − aktueller Wert. Ein positiver Betrag ist ein Kauf, ein negativer ein Verkauf.</li>' +
       '<li><strong>Gebühr</strong> pro Order = fixe Gebühr + variable Gebühr × Orderbetrag.</li>' +
-      '<li><strong>Mindestordergröße:</strong> Orders unter dem Minimum entfallen. Die Position behält ihren aktuellen Wert, die übrigen Assets werden im Verhältnis ihrer Zielgewichtungen untereinander ausgeglichen.</li>' +
+      '<li><strong>Mindestordergröße:</strong> Orders unter dem Minimum entfallen. Das Asset behält seinen aktuellen Wert, die übrigen Assets werden im Verhältnis ihrer Zielgewichtungen untereinander ausgeglichen.</li>' +
       '</ol>' +
       '<p><strong>Nur kaufen:</strong> Die Einzahlung abzüglich Gebühren fließt in die Assets, die am weitesten unter ihrem Ziel liegen. Sie werden aufgefüllt, bis alle gekauften Assets gleich nah an ihrem Ziel liegen. Da nichts verkauft wird, kann das Ergebnis weiterhin von der Wunsch-Allokation abweichen.</p>' +
       '<p>Steuern und Wechselkurse werden nicht berücksichtigt.</p>',
