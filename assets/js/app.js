@@ -582,7 +582,7 @@
       }));
 
     const center = slices.length
-      ? { label: t('chart.total'), value: formatMoney(total), sub: t('chart.positions', { n: slices.length }) }
+      ? { label: t('chart.total'), value: formatMoney(total), sub: t('chart.assets', { n: slices.length }) }
       : { label: t('chart.total'), value: formatMoney(0), sub: t('chart.empty') };
 
     return `<figure class="chart"><figcaption class="chart__title">${escapeHtml(title)}</figcaption>${Donut.markup(slices, center)}</figure>`;
