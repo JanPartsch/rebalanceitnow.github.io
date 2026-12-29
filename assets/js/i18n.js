@@ -2,7 +2,7 @@
   'use strict';
 
   const en = {
-    'meta.title': 'rebalanceItnow - Portfolio Rebalancing Calculator',
+    'meta.title': 'rebalanceItnow',
     'meta.description': 'Calculate the buy and sell orders needed to bring an investment portfolio back to its target allocation, including trading costs.',
     'app.tagline': 'Portfolio Rebalancing',
     'app.language': 'Language',
@@ -146,7 +146,7 @@
   };
 
   const de = {
-    'meta.title': 'rebalanceItnow - Rechner für Portfolio-Rebalancing',
+    'meta.title': 'rebalanceItnow',
     'meta.description': 'Berechnet die Kauf- und Verkaufsorders, mit denen ein Portfolio inklusive Transaktionskosten wieder auf seine Zielallokation gebracht wird.',
     'app.tagline': 'Portfolio-Rebalancing',
     'app.language': 'Sprache',
