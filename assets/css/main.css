@@ -705,6 +705,7 @@ select {
 
 .choice__body {
   display: grid;
+  align-content: start;
   gap: 2px;
 }
 
