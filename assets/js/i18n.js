@@ -135,7 +135,6 @@
       '<p>The tool does not consider taxes or exchange rates.</p>',
 
     'footer.copyright': '© 2027 Jan Partsch.',
-    'footer.privacy': 'All entries are stored locally in your browser and are never transmitted.',
     'footer.font': 'Typeface: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Disclaimer',
     'disclaimer.advice': 'The results are estimates and do not constitute investment, tax or legal advice, nor a recommendation to buy or sell any financial instrument.',
@@ -303,7 +302,6 @@
       '<p>Steuern und Wechselkurse werden nicht berücksichtigt.</p>',
 
     'footer.copyright': '© 2027 Jan Partsch.',
-    'footer.privacy': 'Alle Eingaben werden lokal in Ihrem Browser gespeichert und niemals übertragen.',
     'footer.font': 'Schrift: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Haftungsausschluss',
     'disclaimer.advice': 'Die Ergebnisse sind Schätzungen und keine Anlageberatung. Sie stellen auch keine Steuer- oder Rechtsberatung und keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten dar.',
