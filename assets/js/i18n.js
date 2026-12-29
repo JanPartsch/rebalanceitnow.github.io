@@ -11,7 +11,7 @@
     'theme.dark': 'Dark mode',
 
     'page.title': 'Rebalancing Calculator',
-    'page.lead': 'Enter your current assets and your desired allocation. The calculator determines the orders required to reach the target and takes trading costs into account.',
+    'page.lead': 'Enter your current assets and your desired allocation. The calculator determines the orders required to reach the target and takes trading costs into account. Use “Export” to save your entries as a file on your device. “Import” loads such a file again, for example on another device, and replaces your current entries.',
 
     'action.example': 'Load example',
     'action.export': 'Export',
@@ -154,7 +154,7 @@
     'theme.dark': 'Dunkler Modus',
 
     'page.title': 'Rebalancing-Rechner',
-    'page.lead': 'Erfassen Sie Ihre aktuellen Assets und Ihre Wunsch-Allokation. Der Rechner ermittelt die nötigen Orders und berücksichtigt dabei Transaktionskosten.',
+    'page.lead': 'Erfassen Sie Ihre aktuellen Assets und Ihre Wunsch-Allokation. Der Rechner ermittelt die nötigen Orders und berücksichtigt dabei Transaktionskosten. Mit „Exportieren“ speichern Sie Ihre Eingaben als Datei auf Ihrem Gerät. Mit „Importieren“ laden Sie eine solche Datei wieder, zum Beispiel auf einem anderen Gerät. Ihre aktuellen Eingaben werden dabei ersetzt.',
 
     'action.example': 'Beispiel laden',
     'action.export': 'Exportieren',
