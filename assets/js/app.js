@@ -4,7 +4,7 @@
   const STORAGE_KEY = 'rebalanceit.v1';
   const DEFAULT_LANG = 'en';
   const LOCALES = { en: 'en-US', de: 'de-DE' };
-  const CURRENCIES = ['EUR', 'CHF', 'USD', 'GBP'];
+  const CURRENCIES = ['CHF', 'EUR', 'GBP', 'USD'];
   const MODES = ['full', 'buy'];
   // The colors are defined in main.css so that they can adapt to the dark mode.
   const PALETTE = Array.from({ length: 8 }, (_, index) => `var(--asset-${index + 1})`);
