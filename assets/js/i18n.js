@@ -141,6 +141,31 @@
     'disclaimer.advice': 'The results are estimates and do not constitute investment, tax or legal advice, nor a recommendation to buy or sell any financial instrument.',
     'disclaimer.liability': 'All information and calculations are provided without guarantee. No liability is accepted for their accuracy, completeness or timeliness.',
     'disclaimer.risk': 'Investments involve risks, including the loss of the capital invested. You are solely responsible for your investment decisions. Please check all figures before placing an order and seek professional advice if in doubt.',
+    'imprint.title': 'Legal notice (Impressum)',
+    'imprint.body':
+      '<h3>Information pursuant to section 5 DDG (German Digital Services Act)</h3>' +
+      '<p>Jan Vincent Partsch<br>Forststraße 21<br>74379 Ingersheim<br>Germany</p>' +
+      '<h3>Contact</h3>' +
+      '<p>Email: <a href="mailto:JanPartsch@outlook.com">JanPartsch@outlook.com</a></p>',
+    'privacy.title': 'Privacy policy',
+    'privacy.body':
+      '<h3>1. Controller</h3>' +
+      '<p>Jan Vincent Partsch<br>Forststraße 21<br>74379 Ingersheim<br>Germany<br>Email: <a href="mailto:JanPartsch@outlook.com">JanPartsch@outlook.com</a></p>' +
+      '<h3>2. Hosting and server logs</h3>' +
+      '<p>This website is provided through GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you open the page, GitHub processes technically necessary connection data. According to GitHub, the IP address of visitors is logged and stored for security purposes. The operator of this website has no access to these logs.</p>' +
+      '<p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is the secure and reliable provision of the website. Data may be transferred to the USA. Information on the storage period and the basis for the transfer can be found in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>.</p>' +
+      '<h3>3. Calculator entries and local storage</h3>' +
+      '<p>Your entries are processed in your browser only and are not transmitted. As soon as you change entries or settings, they are saved in the local storage of your browser so that they are available on your next visit. This covers assets, weights, settings, language and appearance. The storage is necessary for this function requested by you (section 25(2) no. 2 TDDDG).</p>' +
+      '<p>The data is kept until you delete it in your browser settings. “Reset” removes your assets and weights. Export and import also take place on your device only.</p>' +
+      '<h3>4. No cookies, no tracking</h3>' +
+      '<p>The operator uses no cookies, no analytics or advertising services and no embedded third-party content. The typeface is delivered together with the website and is not loaded from a third party.</p>' +
+      '<h3>5. Contact by email</h3>' +
+      '<p>If you send an email, your details are processed to handle your request (Art. 6(1)(f) GDPR). They are deleted as soon as they are no longer needed for this purpose and no statutory retention obligations apply.</p>' +
+      '<h3>6. Your rights</h3>' +
+      '<p>Subject to the statutory requirements, you have the right of access, rectification, erasure, restriction of processing and data portability (Art. 15 to 20 GDPR).</p>' +
+      '<p><strong>Right to object:</strong> You may object at any time, on grounds relating to your particular situation, to the processing of your data based on Art. 6(1)(f) GDPR (Art. 21 GDPR).</p>' +
+      '<p>You may also lodge a complaint with a data protection supervisory authority, for example the <a href="https://www.baden-wuerttemberg.datenschutz.de/" rel="noopener">State Commissioner for Data Protection and Freedom of Information Baden-Württemberg</a>.</p>' +
+      '<p>Last updated: December 2026</p>',
     'noscript': 'This calculator requires JavaScript. Please enable it in your browser settings.'
   };
 
@@ -284,6 +309,31 @@
     'disclaimer.advice': 'Die Ergebnisse sind Schätzungen und keine Anlageberatung. Sie stellen auch keine Steuer- oder Rechtsberatung und keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten dar.',
     'disclaimer.liability': 'Alle Angaben und Berechnungen erfolgen ohne Gewähr. Für ihre Richtigkeit, Vollständigkeit und Aktualität wird keine Haftung übernommen.',
     'disclaimer.risk': 'Geldanlagen sind mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Für Ihre Anlageentscheidungen sind Sie selbst verantwortlich. Bitte prüfen Sie alle Angaben, bevor Sie eine Order aufgeben, und holen Sie im Zweifel fachkundigen Rat ein.',
+    'imprint.title': 'Impressum',
+    'imprint.body':
+      '<h3>Angaben gemäß § 5 DDG</h3>' +
+      '<p>Jan Vincent Partsch<br>Forststraße 21<br>74379 Ingersheim<br>Deutschland</p>' +
+      '<h3>Kontakt</h3>' +
+      '<p>E-Mail: <a href="mailto:JanPartsch@outlook.com">JanPartsch@outlook.com</a></p>',
+    'privacy.title': 'Datenschutzerklärung',
+    'privacy.body':
+      '<h3>1. Verantwortlicher</h3>' +
+      '<p>Jan Vincent Partsch<br>Forststraße 21<br>74379 Ingersheim<br>Deutschland<br>E-Mail: <a href="mailto:JanPartsch@outlook.com">JanPartsch@outlook.com</a></p>' +
+      '<h3>2. Hosting und Server-Protokolle</h3>' +
+      '<p>Diese Webseite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten. Nach Angaben von GitHub wird dabei die IP-Adresse der Besucher aus Sicherheitsgründen protokolliert und gespeichert. Der Betreiber dieser Webseite hat keinen Zugriff auf diese Protokolle.</p>' +
+      '<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Webseite. Dabei können Daten in die USA übertragen werden. Angaben zur Speicherdauer und zu den Grundlagen der Übermittlung enthält die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>' +
+      '<h3>3. Eingaben im Rechner und lokale Speicherung</h3>' +
+      '<p>Ihre Eingaben werden ausschließlich in Ihrem Browser verarbeitet und nicht übertragen. Sobald Sie Eingaben oder Einstellungen ändern, werden diese im lokalen Speicher Ihres Browsers (Local Storage) abgelegt, damit sie beim nächsten Besuch wieder verfügbar sind. Gespeichert werden Assets, Gewichtungen, Einstellungen, Sprache und Darstellung. Die Speicherung ist für diese von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>' +
+      '<p>Die Daten bleiben gespeichert, bis Sie sie in den Einstellungen Ihres Browsers löschen. Mit „Zurücksetzen“ entfernen Sie Ihre Assets und Gewichtungen. Auch Export und Import finden nur auf Ihrem Gerät statt.</p>' +
+      '<h3>4. Keine Cookies, kein Tracking</h3>' +
+      '<p>Der Betreiber setzt keine Cookies, keine Analyse- oder Werbedienste und keine eingebetteten Inhalte Dritter ein. Die Schriftart wird zusammen mit der Webseite ausgeliefert und nicht von einem Drittanbieter geladen.</p>' +
+      '<h3>5. Kontakt per E-Mail</h3>' +
+      '<p>Wenn Sie eine E-Mail schreiben, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. f DSGVO). Sie werden gelöscht, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>' +
+      '<h3>6. Ihre Rechte</h3>' +
+      '<p>Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 20 DSGVO).</p>' +
+      '<p><strong>Widerspruchsrecht:</strong> Sie können der Verarbeitung Ihrer Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</p>' +
+      '<p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim <a href="https://www.baden-wuerttemberg.datenschutz.de/" rel="noopener">Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg</a>.</p>' +
+      '<p>Stand: Dezember 2026</p>',
     'noscript': 'Dieser Rechner benötigt JavaScript. Bitte aktivieren Sie es in den Browsereinstellungen.'
   };
 

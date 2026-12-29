@@ -40,6 +40,7 @@
 
   let nextId = 1;
   let formats = null;
+  let ready = false;
   let state = loadState();
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -137,7 +138,9 @@
     }
   }
 
+  // Nothing is stored until the visitor changes something, as stated in the privacy policy.
   function saveState() {
+    if (!ready) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState()));
     } catch (error) {
@@ -785,6 +788,7 @@
     bindToolbar();
     Donut.attach($('#charts'), '.chart');
     renderAll();
+    ready = true;
   }
 
   init();
