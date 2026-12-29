@@ -140,7 +140,7 @@
     'footer.font': 'Typeface: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Disclaimer',
     'disclaimer.advice': 'The results are estimates and do not constitute investment, tax or legal advice, nor a recommendation to buy or sell any financial instrument.',
-    'disclaimer.liability': 'All information and calculations are provided without guarantee. No liability is accepted for their accuracy, completeness or timeliness. To the extent permitted by law, any liability for losses or damages arising from the use of this website is excluded.',
+    'disclaimer.liability': 'All information and calculations are provided without guarantee. No liability is accepted for their accuracy, completeness or timeliness.',
     'disclaimer.risk': 'Investments involve risks, including the loss of the capital invested. You are solely responsible for your investment decisions. Please check all figures before placing an order and seek professional advice if in doubt.',
     'noscript': 'This calculator requires JavaScript. Please enable it in your browser settings.'
   };
@@ -284,7 +284,7 @@
     'footer.font': 'Schrift: Inter, SIL Open Font License 1.1',
     'disclaimer.title': 'Haftungsausschluss',
     'disclaimer.advice': 'Die Ergebnisse sind Schätzungen und keine Anlageberatung. Sie stellen auch keine Steuer- oder Rechtsberatung und keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten dar.',
-    'disclaimer.liability': 'Alle Angaben und Berechnungen erfolgen ohne Gewähr. Für ihre Richtigkeit, Vollständigkeit und Aktualität wird keine Haftung übernommen. Soweit gesetzlich zulässig, ist die Haftung für Schäden und Verluste ausgeschlossen, die aus der Nutzung dieser Webseite entstehen.',
+    'disclaimer.liability': 'Alle Angaben und Berechnungen erfolgen ohne Gewähr. Für ihre Richtigkeit, Vollständigkeit und Aktualität wird keine Haftung übernommen.',
     'disclaimer.risk': 'Geldanlagen sind mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Für Ihre Anlageentscheidungen sind Sie selbst verantwortlich. Bitte prüfen Sie alle Angaben, bevor Sie eine Order aufgeben, und holen Sie im Zweifel fachkundigen Rat ein.',
     'noscript': 'Dieser Rechner benötigt JavaScript. Bitte aktivieren Sie es in den Browsereinstellungen.'
   };
