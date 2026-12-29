@@ -3,13 +3,11 @@
 
   const STORAGE_KEY = 'rebalanceit.v1';
   const LOCALES = { en: 'en-US', de: 'de-DE' };
-  const CURRENCIES = ['EUR', 'USD', 'CHF', 'GBP'];
+  const CURRENCIES = ['EUR', 'CHF', 'USD', 'GBP'];
   const MODES = ['full', 'buy'];
-  const PALETTE = [
-    '#0b5cad', '#1fa3dc', '#00a37a', '#f0a73a', '#7a5ba6',
-    '#e05a4f', '#5b7083', '#9cc63b', '#d26fa5', '#2f3f86'
-  ];
-  const CASH_COLOR = '#b4bdc8';
+  // The colors are defined in main.css so that they can adapt to the dark mode.
+  const PALETTE = Array.from({ length: 8 }, (_, index) => `var(--asset-${index + 1})`);
+  const CASH_COLOR = 'var(--asset-cash)';
   const SETTING_LIMITS = {
     cashFlow: { min: -Infinity, max: Infinity },
     fixedFee: { min: 0, max: Infinity },
@@ -56,9 +54,9 @@
     return (navigator.language || 'en').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en';
   }
 
-  function defaultSettings(lang) {
+  function defaultSettings() {
     return {
-      currency: lang === 'de' ? 'EUR' : 'USD',
+      currency: 'EUR',
       mode: 'full',
       cashFlow: 0,
       fixedFee: 0,
@@ -72,7 +70,7 @@
       lang,
       current: [createRow({ name: '', value: 0 })],
       target: [createRow({ name: '', weight: 0 })],
-      settings: defaultSettings(lang)
+      settings: defaultSettings()
     };
   }
 
@@ -96,7 +94,7 @@
         [field]: Math.max(0, finiteNumber(row[field]))
       }));
 
-    const settings = defaultSettings(lang);
+    const settings = defaultSettings();
     const source = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
     if (CURRENCIES.includes(source.currency)) settings.currency = source.currency;
     if (MODES.includes(source.mode)) settings.mode = source.mode;
@@ -702,7 +700,7 @@
     const blob = new Blob([JSON.stringify(serializeState(), null, 2)], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `rebalanceit-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `rebalanceitnow-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -763,7 +761,20 @@
     });
   }
 
+  function bindTheme() {
+    const buttons = $$('[data-theme-option]');
+    const render = () => buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeOption === Theme.get()));
+    });
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => Theme.set(button.dataset.themeOption));
+    });
+    Theme.onChange(render);
+    render();
+  }
+
   function init() {
+    bindTheme();
     bindTable('current');
     bindTable('target');
     bindSettings();

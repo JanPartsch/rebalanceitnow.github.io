@@ -2,10 +2,13 @@
   'use strict';
 
   const en = {
-    'meta.title': 'RebalanceIt – Portfolio Rebalancing Calculator',
+    'meta.title': 'rebalanceItnow - Portfolio Rebalancing Calculator',
     'meta.description': 'Calculate the buy and sell orders needed to bring an investment portfolio back to its target allocation, including trading costs.',
     'app.tagline': 'Portfolio Rebalancing',
     'app.language': 'Language',
+    'app.theme': 'Appearance',
+    'theme.light': 'Light mode',
+    'theme.dark': 'Dark mode',
 
     'page.title': 'Rebalancing Calculator',
     'page.lead': 'Enter your current positions and your desired allocation. The calculator determines the orders required to reach the target and takes trading costs into account. Your data is stored in this browser only.',
@@ -126,23 +129,28 @@
       '<li><strong>Value after rebalancing</strong> = current value + deposit − trading costs.</li>' +
       '<li><strong>Target value</strong> of an asset = value after rebalancing × target weight.</li>' +
       '<li><strong>Order amount</strong> = target value − current value. A positive amount is a purchase, a negative amount a sale.</li>' +
-      '<li><strong>Fee</strong> per order = fixed fee + variable fee × order amount. Because the fees reduce the amount that can be invested, steps 1 to 4 are repeated until the fees no longer change.</li>' +
+      '<li><strong>Fee</strong> per order = fixed fee + variable fee × order amount.</li>' +
       '<li><strong>Minimum order size:</strong> orders below the minimum are dropped. That position keeps its current value and the remaining assets are balanced among each other according to their target weights.</li>' +
       '</ol>' +
       '<p><strong>Buy only:</strong> the deposit less fees is invested in the assets that are furthest below their target. They are topped up until all purchased assets are equally close to their target. Since nothing is sold, the result can still differ from the desired allocation.</p>' +
-      '<p>The tool does not consider taxes, exchange rates or fractional units. The results are estimates and not investment advice.</p>',
+      '<p>The tool does not consider taxes, exchange rates or fractional units.</p>',
 
     'footer.copyright': '© 2026 Jan Partsch. Created and maintained by Jan Partsch.',
     'footer.privacy': 'All entries are stored locally in your browser and are never transmitted.',
     'footer.font': 'Typeface: Inter, SIL Open Font License 1.1',
+    'disclaimer.title': 'Disclaimer',
+    'disclaimer.text': 'The results are estimates and not investment advice.',
     'noscript': 'This calculator requires JavaScript. Please enable it in your browser settings.'
   };
 
   const de = {
-    'meta.title': 'RebalanceIt – Rechner für Portfolio-Rebalancing',
+    'meta.title': 'rebalanceItnow - Rechner für Portfolio-Rebalancing',
     'meta.description': 'Berechnet die Kauf- und Verkaufsorders, mit denen ein Portfolio inklusive Transaktionskosten wieder auf seine Zielallokation gebracht wird.',
     'app.tagline': 'Portfolio-Rebalancing',
     'app.language': 'Sprache',
+    'app.theme': 'Darstellung',
+    'theme.light': 'Heller Modus',
+    'theme.dark': 'Dunkler Modus',
 
     'page.title': 'Rebalancing-Rechner',
     'page.lead': 'Erfassen Sie Ihre aktuellen Positionen und Ihre Wunsch-Allokation. Der Rechner ermittelt die nötigen Orders und berücksichtigt dabei Transaktionskosten. Ihre Daten werden ausschließlich in diesem Browser gespeichert.',
@@ -263,15 +271,17 @@
       '<li><strong>Wert nach Rebalancing</strong> = aktueller Wert + Einzahlung − Transaktionskosten.</li>' +
       '<li><strong>Zielwert</strong> eines Assets = Wert nach Rebalancing × Zielgewichtung.</li>' +
       '<li><strong>Orderbetrag</strong> = Zielwert − aktueller Wert. Ein positiver Betrag ist ein Kauf, ein negativer ein Verkauf.</li>' +
-      '<li><strong>Gebühr</strong> pro Order = fixe Gebühr + variable Gebühr × Orderbetrag. Da die Gebühren den investierbaren Betrag verringern, werden die Schritte 1 bis 4 wiederholt, bis sich die Gebühren nicht mehr ändern.</li>' +
+      '<li><strong>Gebühr</strong> pro Order = fixe Gebühr + variable Gebühr × Orderbetrag.</li>' +
       '<li><strong>Mindestordergröße:</strong> Orders unter dem Minimum entfallen. Die Position behält ihren aktuellen Wert, die übrigen Assets werden im Verhältnis ihrer Zielgewichtungen untereinander ausgeglichen.</li>' +
       '</ol>' +
       '<p><strong>Nur kaufen:</strong> Die Einzahlung abzüglich Gebühren fließt in die Assets, die am weitesten unter ihrem Ziel liegen. Sie werden aufgefüllt, bis alle gekauften Assets gleich nah an ihrem Ziel liegen. Da nichts verkauft wird, kann das Ergebnis weiterhin von der Wunsch-Allokation abweichen.</p>' +
-      '<p>Steuern, Wechselkurse und Stückelung werden nicht berücksichtigt. Die Ergebnisse sind Schätzungen und keine Anlageberatung.</p>',
+      '<p>Steuern, Wechselkurse und Stückelung werden nicht berücksichtigt.</p>',
 
     'footer.copyright': '© 2026 Jan Partsch. Erstellt und gepflegt von Jan Partsch.',
     'footer.privacy': 'Alle Eingaben werden lokal in Ihrem Browser gespeichert und niemals übertragen.',
     'footer.font': 'Schrift: Inter, SIL Open Font License 1.1',
+    'disclaimer.title': 'Haftungsausschluss',
+    'disclaimer.text': 'Die Ergebnisse sind Schätzungen und keine Anlageberatung.',
     'noscript': 'Dieser Rechner benötigt JavaScript. Bitte aktivieren Sie es in den Browsereinstellungen.'
   };
 
