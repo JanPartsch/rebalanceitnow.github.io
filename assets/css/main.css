@@ -17,7 +17,7 @@
   --gray-100: #eef0f3;
   --gray-200: #dfe3e8;
   --gray-300: #c6ccd4;
-  --gray-500: #6a7482;
+  --gray-500: #5f6977;
   --gray-700: #3e4753;
   --gray-900: #17202b;
 
@@ -51,7 +51,7 @@
     color-scheme: dark;
 
     --brand: #4478f5;
-    --brand-tint: #1b2a48;
+    --brand-tint: #17233c;
 
     --gray-0: #141c26;
     --gray-50: #0d131b;
@@ -569,6 +569,11 @@ select {
   padding-right: 11px;
 }
 
+/* Totals that are wider than the column extend to the left and stay aligned with the numbers. */
+.total {
+  float: right;
+}
+
 .entry-table tbody tr:first-child td {
   padding-top: 0;
 }
@@ -1059,6 +1064,10 @@ select {
   white-space: nowrap;
 }
 
+.donut__value--long {
+  font-size: 12px;
+}
+
 .donut__sub {
   color: var(--gray-500);
   font-size: 11px;
@@ -1351,7 +1360,24 @@ select {
   }
 
   .entry-table .col-value {
-    width: 112px;
+    width: 104px;
+  }
+
+  .entry-table .col-action {
+    width: 36px;
+  }
+
+  .entry-table th {
+    vertical-align: bottom;
+    white-space: normal;
+  }
+
+  .entry-table .input {
+    padding: 0 8px;
+  }
+
+  .entry-table tfoot td.num {
+    padding-right: 9px;
   }
 
   .stats {
@@ -1360,6 +1386,16 @@ select {
 
   .method__body {
     padding-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .kpi {
+    padding: 10px 8px;
+  }
+
+  .kpi__value {
+    font-size: 15px;
   }
 }
 
@@ -1420,17 +1456,12 @@ select {
   }
 
   .trades-table .cell-fee {
-    grid-area: 2 / 2;
-    text-align: left !important;
+    grid-area: 2 / 2 / 3 / 4;
     font-size: 12px;
   }
 
-  .trades-table tfoot .cell-fee {
-    grid-area: 2 / 1 / 3 / 3;
-  }
-
   .trades-table .cell-balance {
-    grid-area: 2 / 3;
+    grid-area: 3 / 1 / 4 / 4;
     color: var(--gray-500);
     font-size: 12px;
   }

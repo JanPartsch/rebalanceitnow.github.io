@@ -599,8 +599,9 @@
         valueText: formatMoney(entry.value)
       }));
 
+    const assetCount = entries.filter((entry) => entry.value > 0.005 && !entry.cash).length;
     const center = slices.length
-      ? { label: t('chart.total'), value: formatMoney(total), sub: t('chart.assets', { n: slices.length }) }
+      ? { label: t('chart.total'), value: formatMoney(total), sub: assetCount === 1 ? t('chart.oneAsset') : t('chart.assets', { n: assetCount }) }
       : { label: t('chart.total'), value: formatMoney(0), sub: t('chart.empty') };
 
     return `<figure class="chart"><figcaption class="chart__title">${escapeHtml(title)}</figcaption>${Donut.markup(slices, center)}</figure>`;
@@ -610,7 +611,7 @@
     const { assets, totals } = result;
     const entries = (pick) => assets.map((asset, index) => ({ label: asset.name, value: pick(asset), color: colorFor(index) }));
     const afterEntries = entries((asset) => asset.after);
-    if (totals.cash) afterEntries.push({ label: t('asset.cash'), value: totals.cash, color: CASH_COLOR });
+    if (totals.cash) afterEntries.push({ label: t('asset.cash'), value: totals.cash, color: CASH_COLOR, cash: true });
 
     $('#charts').innerHTML =
       chartFigure(t('chart.current'), entries((asset) => asset.current), totals.current) +

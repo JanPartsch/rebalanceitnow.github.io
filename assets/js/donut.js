@@ -50,7 +50,7 @@
       `</svg>` +
       `<div class="donut__center" data-label="${escape(center.label)}" data-value="${escape(center.value)}" data-sub="${escape(center.sub)}">` +
       `<span class="donut__label">${escape(center.label)}</span>` +
-      `<span class="donut__value">${escape(center.value)}</span>` +
+      `<span class="donut__value${center.value.length > 15 ? ' donut__value--long' : ''}">${escape(center.value)}</span>` +
       `<span class="donut__sub">${escape(center.sub)}</span>` +
       `</div>` +
       `</div>` +
