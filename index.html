@@ -7,15 +7,26 @@
   <meta name="description" content="Calculate the buy and sell orders needed to bring an investment portfolio back to its target allocation, including trading costs.">
   <meta name="author" content="Jan Partsch">
   <meta name="theme-color" content="#141c26">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rebalanceItnow">
+  <meta property="og:title" content="rebalanceItnow">
+  <meta property="og:description" content="Calculate the buy and sell orders needed to bring an investment portfolio back to its target allocation, including trading costs.">
+  <meta property="og:url" content="https://janpartsch.github.io/rebalanceitnow.github.io/">
+  <meta property="og:image" content="https://janpartsch.github.io/rebalanceitnow.github.io/assets/img/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="rebalanceItnow - Portfolio Rebalancing Calculator">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png?v=2" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/theme.js?v=3"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=6">
-  <script src="assets/js/i18n.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=7">
+  <script src="assets/js/i18n.js?v=7" defer></script>
   <script src="assets/js/rebalance.js?v=2" defer></script>
   <script src="assets/js/donut.js?v=2" defer></script>
-  <script src="assets/js/app.js?v=6" defer></script>
+  <script src="assets/js/pdf.js?v=1" defer></script>
+  <script src="assets/js/app.js?v=7" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
@@ -254,6 +265,7 @@
         <div class="kpis" id="kpis"></div>
         <dl class="stats" id="stats"></dl>
         <div class="notices" id="notices"></div>
+        <p class="footnote"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span data-i18n="result.hint">Estimate, not investment advice.</span></p>
       </section>
 
       <section class="card" aria-labelledby="trades-title" data-requires-result>
@@ -262,6 +274,9 @@
             <h2 id="trades-title" data-i18n="trades.title">Needed Trades</h2>
             <p class="card__desc" data-i18n="trades.desc">Execute the orders from top to bottom. Sales come first so that their proceeds are available for the purchases.</p>
           </div>
+          <button type="button" class="btn btn--secondary card__button" id="save-pdf" data-action="save-pdf">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span data-i18n="trades.savePdf">Save as PDF</span>
+          </button>
         </header>
         <div id="trades"></div>
       </section>
@@ -319,7 +334,7 @@
       </details>
       <details class="legal__item" id="datenschutz">
         <summary><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg><span data-i18n="privacy.title">Privacy policy</span></summary>
-        <div class="legal__body" data-i18n-html="privacy.body"><h3>1. Controller</h3><p>Jan Vincent Partsch<br>Forststraße 21<br>74379 Ingersheim<br>Germany<br>Email: <a href="mailto:JanPartsch@outlook.com">JanPartsch@outlook.com</a></p><h3>2. Hosting and server logs</h3><p>This website is provided through GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you open the page, GitHub processes technically necessary connection data. According to GitHub, the IP address of visitors is logged and stored for security purposes. The operator of this website has no access to these logs.</p><p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is the secure and reliable provision of the website. Data may be transferred to the USA. Information on the storage period and the basis for the transfer can be found in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>.</p><h3>3. Calculator entries and local storage</h3><p>Your entries are processed in your browser only and are not transmitted. As soon as you change entries or settings, they are saved in the local storage of your browser so that they are available on your next visit. This covers assets, weights, settings, language and appearance. The storage is necessary for this function requested by you (section 25(2) no. 2 TDDDG).</p><p>The data is kept until you delete it in your browser settings. “Reset” removes your assets and weights. Export and import also take place on your device only.</p><h3>4. No cookies, no tracking</h3><p>The operator uses no cookies, no analytics or advertising services and no embedded third-party content. The typeface is delivered together with the website and is not loaded from a third party.</p><h3>5. Contact by email</h3><p>If you send an email, your details are processed to handle your request (Art. 6(1)(f) GDPR). They are deleted as soon as they are no longer needed for this purpose and no statutory retention obligations apply.</p><h3>6. Your rights</h3><p>Subject to the statutory requirements, you have the right of access, rectification, erasure, restriction of processing and data portability (Art. 15 to 20 GDPR).</p><p><strong>Right to object:</strong> You may object at any time, on grounds relating to your particular situation, to the processing of your data based on Art. 6(1)(f) GDPR (Art. 21 GDPR).</p><p>You may also lodge a complaint with a data protection supervisory authority, for example the <a href="https://www.baden-wuerttemberg.datenschutz.de/" rel="noopener">State Commissioner for Data Protection and Freedom of Information Baden-Württemberg</a>.</p><p>Last updated: December 2026</p></div>
+        <div class="legal__body" data-i18n-html="privacy.body"><h3>1. Controller</h3><p>Jan Vincent Partsch<br>Forststraße 21<br>74379 Ingersheim<br>Germany<br>Email: <a href="mailto:JanPartsch@outlook.com">JanPartsch@outlook.com</a></p><h3>2. Hosting and server logs</h3><p>This website is provided through GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you open the page, GitHub processes technically necessary connection data. According to GitHub, the IP address of visitors is logged and stored for security purposes. The operator of this website has no access to these logs.</p><p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is the secure and reliable provision of the website. Data may be transferred to the USA. Information on the storage period and the basis for the transfer can be found in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>.</p><h3>3. Calculator entries and local storage</h3><p>Your entries are processed in your browser only and are not transmitted. As soon as you change entries or settings, they are saved in the local storage of your browser so that they are available on your next visit. This covers assets, weights, settings, language and appearance. The storage is necessary for this function requested by you (section 25(2) no. 2 TDDDG).</p><p>The data is kept until you delete it in your browser settings. “Reset” removes your assets and weights. Export, import and the creation of PDF files also take place on your device only.</p><h3>4. No cookies, no tracking</h3><p>The operator uses no cookies, no analytics or advertising services and no embedded third-party content. The typeface is delivered together with the website and is not loaded from a third party.</p><h3>5. Contact by email</h3><p>If you send an email, your details are processed to handle your request (Art. 6(1)(f) GDPR). They are deleted as soon as they are no longer needed for this purpose and no statutory retention obligations apply.</p><h3>6. Your rights</h3><p>Subject to the statutory requirements, you have the right of access, rectification, erasure, restriction of processing and data portability (Art. 15 to 20 GDPR).</p><p><strong>Right to object:</strong> You may object at any time, on grounds relating to your particular situation, to the processing of your data based on Art. 6(1)(f) GDPR (Art. 21 GDPR).</p><p>You may also lodge a complaint with a data protection supervisory authority, for example the <a href="https://www.baden-wuerttemberg.datenschutz.de/" rel="noopener">State Commissioner for Data Protection and Freedom of Information Baden-Württemberg</a>.</p><p>Last updated: December 2026</p></div>
       </details>
     </section>
   </footer>

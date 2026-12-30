@@ -414,6 +414,14 @@ select {
   font-size: 13px;
 }
 
+.card__button {
+  flex: none;
+  height: 32px;
+  margin-left: auto;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
 .card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1356,6 +1364,14 @@ select {
 }
 
 @media (max-width: 640px) {
+  .card__header:has(.card__button) {
+    flex-wrap: wrap;
+  }
+
+  .card__button {
+    width: 100%;
+  }
+
   .trades-table thead {
     display: none;
   }
@@ -1438,6 +1454,7 @@ select {
   .topbar,
   .toolbar,
   .card__actions,
+  .card__button,
   .btn--icon {
     display: none;
   }
