@@ -94,6 +94,11 @@
       fees = nextFees;
     }
 
+    // A withdrawal can force sales below the minimum order size, see allocate().
+    if (assets.some((asset) => asset.trade && Math.abs(asset.trade) < settings.minTrade)) {
+      issues.push({ level: 'info', key: 'notice.minTradeIgnored' });
+    }
+
     return cash;
   }
 

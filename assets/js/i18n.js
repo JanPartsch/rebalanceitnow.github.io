@@ -101,6 +101,7 @@
     'chart.after': 'After rebalancing',
     'chart.total': 'Total',
     'chart.assets': '{n} assets',
+    'chart.oneAsset': '1 asset',
     'chart.empty': 'No assets',
 
     'details.title': 'Asset Details',
@@ -123,6 +124,7 @@
     'notice.buyNoDeposit': 'The “Buy only” method needs a deposit. Enter an amount under Settings → Deposit / withdrawal.',
     'notice.buyWithdrawal': 'A withdrawal requires selling. Switch the rebalancing method to “Buy and sell”.',
     'notice.residual': '{amount} remain uninvested because the possible orders are below the minimum order size or would not cover their fees.',
+    'notice.minTradeIgnored': 'Some orders are below the minimum order size because the withdrawal and the fees could not be covered otherwise.',
 
     'method.title': 'How the calculation works',
     'method.body':
@@ -270,6 +272,7 @@
     'chart.after': 'Nach Rebalancing',
     'chart.total': 'Gesamt',
     'chart.assets': '{n} Assets',
+    'chart.oneAsset': '1 Asset',
     'chart.empty': 'Keine Assets',
 
     'details.title': 'Asset-Details',
@@ -292,6 +295,7 @@
     'notice.buyNoDeposit': 'Die Methode „Nur kaufen“ benötigt eine Einzahlung. Tragen Sie unter Einstellungen → Einzahlung / Entnahme einen Betrag ein.',
     'notice.buyWithdrawal': 'Eine Entnahme erfordert Verkäufe. Wechseln Sie die Methode zu „Kaufen und verkaufen“.',
     'notice.residual': '{amount} bleiben uninvestiert, da die möglichen Orders unter der Mindestordergröße liegen oder ihre Gebühren nicht decken.',
+    'notice.minTradeIgnored': 'Einige Orders liegen unter der Mindestordergröße, weil Entnahme und Gebühren sonst nicht gedeckt wären.',
 
     'method.title': 'So funktioniert die Berechnung',
     'method.body':
