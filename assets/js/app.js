@@ -767,13 +767,15 @@
     };
 
     pdf.addPage();
-    let x = left;
-    [['rebalance', '#000000'], ['It', '#1450d2'], ['now', '#000000']].forEach(([part, fill]) => {
-      pdf.text(part, x, 60, { size: 16, bold: true, fill });
-      x += Pdf.width(part, 16, true);
-    });
-    pdf.text(date, right, 60, { size: 9, fill: muted, align: 'right' });
-    pdf.line(left, right, 74);
+    const logo = $('.brand__logo--light');
+    if (logo.complete && logo.naturalWidth) {
+      const logoWidth = 160;
+      pdf.image(logo, left, 40, logoWidth, logoWidth * logo.naturalHeight / logo.naturalWidth);
+    } else {
+      pdf.text('rebalanceItnow', left, 60, { size: 16, bold: true });
+    }
+    pdf.text(date, right, 64, { size: 9, fill: muted, align: 'right' });
+    pdf.line(left, right, 78);
     pdf.text(t('trades.title'), left, 106, { size: 18, bold: true });
 
     y = 132;
