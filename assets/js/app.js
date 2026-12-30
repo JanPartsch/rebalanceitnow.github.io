@@ -517,21 +517,31 @@
     }).join('');
   }
 
-  function renderTrades(result) {
-    const trades = result.assets
+  // Sales first, then the largest orders. "balance" is the cash balance after each order.
+  function listTrades(result) {
+    let balance = result.totals.cashFlow;
+    return result.assets
       .map((asset, index) => Object.assign({ color: colorFor(index) }, asset))
       .filter((asset) => asset.trade)
-      .sort((a, b) => Math.sign(a.trade) - Math.sign(b.trade) || Math.abs(b.trade) - Math.abs(a.trade));
+      .sort((a, b) => Math.sign(a.trade) - Math.sign(b.trade) || Math.abs(b.trade) - Math.abs(a.trade))
+      .map((asset) => {
+        balance -= asset.trade + asset.fee;
+        return Object.assign(asset, { balance });
+      });
+  }
+
+  function renderTrades(result) {
+    const trades = listTrades(result);
+    $('#save-pdf').hidden = !trades.length;
 
     if (!trades.length) {
       $('#trades').innerHTML = `<div class="empty">${icon('check')}<p>${escapeHtml(t('trades.none'))}</p></div>`;
       return;
     }
 
-    let balance = result.totals.cashFlow;
+    const balance = trades[trades.length - 1].balance;
     const rows = trades.map((asset, index) => {
       const sell = asset.trade < 0;
-      balance -= asset.trade + asset.fee;
       return `
         <tr>
           <td class="cell-step num muted">${index + 1}</td>
@@ -539,7 +549,7 @@
           <td class="cell-asset"><span class="asset"><span class="swatch" style="background:${asset.color}"></span>${escapeHtml(asset.name)}</span></td>
           <td class="cell-amount num strong">${escapeHtml(formatMoney(Math.abs(asset.trade)))}</td>
           <td class="cell-fee num muted" data-label="${escapeHtml(t('trades.fee'))}">${escapeHtml(formatMoney(asset.fee))}</td>
-          <td class="cell-balance num" data-label="${escapeHtml(t('trades.balance'))}">${escapeHtml(formatMoney(balance))}</td>
+          <td class="cell-balance num" data-label="${escapeHtml(t('trades.balance'))}">${escapeHtml(formatMoney(asset.balance))}</td>
         </tr>`;
     }).join('');
 
@@ -653,12 +663,16 @@
       ])}</tfoot>`;
   }
 
-  function update() {
-    const result = Rebalance.compute({
+  function computeResult() {
+    return Rebalance.compute({
       holdings: state.current,
       targets: state.target,
       settings: state.settings
     });
+  }
+
+  function update() {
+    const result = computeResult();
 
     renderTotals(result);
     renderKpis(result);
@@ -703,11 +717,129 @@
     renderAll();
   }
 
+  function saveTradesPdf() {
+    const result = computeResult();
+    const trades = result.ok ? listTrades(result) : [];
+    if (!trades.length) return;
+
+    const { totals } = result;
+    const left = 48;
+    const right = Pdf.PAGE_WIDTH - left;
+    const bottom = Pdf.PAGE_HEIGHT - 60;
+    const muted = '#5d6775';
+    const date = new Intl.DateTimeFormat(LOCALES[state.lang], { dateStyle: 'long' }).format(new Date());
+    const pdf = Pdf.create(`rebalanceItnow - ${t('trades.title')}`);
+    const amounts = [totals.cashFlow, totals.volume, totals.fees]
+      .concat(...trades.map((trade) => [trade.trade, trade.fee, trade.balance]))
+      .map((value) => Pdf.width(formatMoney(value), 9, true));
+    // Wide amounts get more room, at the expense of the asset name.
+    const column = Math.min(Math.max(82, ...amounts.map((value) => value + 12)), 120);
+    const columns = { order: left + 26, asset: left + 88, amount: right - 2 * column - 8, fee: right - column - 8, balance: right - 8 };
+    let y = 0;
+
+    const cells = (values, options) => {
+      ['amount', 'fee', 'balance'].forEach((key) => {
+        if (values[key]) pdf.text(values[key], columns[key], y, Object.assign({ size: 9, align: 'right' }, options));
+      });
+    };
+    const tableHead = () => {
+      pdf.rect(left, y, right - left, 22, '#f0f2f5');
+      y += 14;
+      const head = { size: 8, bold: true, fill: muted };
+      pdf.text(t('trades.order'), columns.order, y, head);
+      pdf.text(t('col.asset'), columns.asset, y, head);
+      cells({ amount: t('trades.amount'), fee: t('trades.fee'), balance: t('trades.balance') }, head);
+      y += 22;
+    };
+    const ensureSpace = (height, withHead) => {
+      if (y + height <= bottom) return;
+      pdf.addPage();
+      y = 48;
+      if (withHead) tableHead();
+    };
+    const paragraph = (text, options) => {
+      Pdf.wrap(text, right - left, 8).forEach((textLine) => {
+        ensureSpace(12, false);
+        pdf.text(textLine, left, y, Object.assign({ size: 8, fill: muted }, options));
+        y += 12;
+      });
+      y += 4;
+    };
+
+    pdf.addPage();
+    let x = left;
+    [['rebalance', '#000000'], ['It', '#1450d2'], ['now', '#000000']].forEach(([part, fill]) => {
+      pdf.text(part, x, 60, { size: 16, bold: true, fill });
+      x += Pdf.width(part, 16, true);
+    });
+    pdf.text(date, right, 60, { size: 9, fill: muted, align: 'right' });
+    pdf.line(left, right, 74);
+    pdf.text(t('trades.title'), left, 106, { size: 18, bold: true });
+
+    y = 132;
+    [
+      [t('kpi.current'), formatMoney(totals.current)],
+      [t('kpi.cashFlow'), formatSignedMoney(totals.cashFlow)],
+      [t('kpi.fees'), formatMoney(totals.fees)],
+      [t('kpi.after'), formatMoney(totals.after)]
+    ].forEach(([label, value]) => {
+      pdf.text(label, left, y, { size: 9, fill: muted });
+      pdf.text(value, left + 260, y, { size: 9, bold: true, align: 'right' });
+      y += 15;
+    });
+
+    y += 10;
+    tableHead();
+    pdf.text(t('trades.opening'), columns.order, y, { size: 9, fill: muted });
+    cells({ balance: formatMoney(totals.cashFlow) }, { fill: muted });
+    pdf.line(left, right, y + 8);
+    y += 22;
+
+    trades.forEach((trade, index) => {
+      ensureSpace(22, true);
+      const sell = trade.trade < 0;
+      const amount = formatMoney(Math.abs(trade.trade));
+      const nameWidth = columns.amount - Pdf.width(amount, 9, true) - 10 - columns.asset;
+      pdf.text(String(index + 1), columns.order - 6, y, { size: 9, fill: muted, align: 'right' });
+      pdf.text(t(sell ? 'order.sell' : 'order.buy'), columns.order, y, { size: 9, bold: true, fill: sell ? '#b3261e' : '#17703a' });
+      pdf.text(Pdf.fit(trade.name, nameWidth, 9), columns.asset, y, { size: 9 });
+      cells({ amount }, { bold: true });
+      cells({ fee: formatMoney(trade.fee), balance: formatMoney(trade.balance) });
+      pdf.line(left, right, y + 8);
+      y += 22;
+    });
+
+    ensureSpace(22, true);
+    pdf.text(t('trades.closing'), columns.order, y, { size: 9, bold: true });
+    cells({
+      amount: formatMoney(totals.volume),
+      fee: formatMoney(totals.fees),
+      balance: formatMoney(trades[trades.length - 1].balance)
+    }, { bold: true });
+    pdf.line(left, right, y + 8, '#9aa3ae', 1);
+
+    y += 32;
+    paragraph(t('trades.note'));
+    paragraph(t('disclaimer.advice'));
+    paragraph(t('disclaimer.liability'));
+
+    download(pdf.toBlob(), `rebalanceitnow-trades-${fileDate()}.pdf`);
+  }
+
   function exportState() {
     const blob = new Blob([JSON.stringify(serializeState(), null, 2)], { type: 'application/json' });
+    download(blob, `rebalanceitnow-${fileDate()}.json`);
+  }
+
+  // The Swedish date format is YYYY-MM-DD, in local time.
+  function fileDate() {
+    return new Date().toLocaleDateString('sv-SE');
+  }
+
+  function download(blob, filename) {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `rebalanceitnow-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -741,6 +873,7 @@
     const actions = {
       example: loadExample,
       export: exportState,
+      'save-pdf': saveTradesPdf,
       import: () => fileInput.click(),
       reset: resetAll,
       'add-current': () => addRow('current'),

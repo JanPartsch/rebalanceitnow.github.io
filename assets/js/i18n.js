@@ -62,6 +62,7 @@
 
     'result.title': 'Result',
     'result.desc': 'Updated automatically whenever you change an entry.',
+    'result.hint': 'Estimate, not investment advice.',
     'kpi.current': 'Current value',
     'kpi.currentNote': 'Total of step 2',
     'kpi.cashFlow': 'Deposit / withdrawal',
@@ -80,6 +81,7 @@
 
     'trades.title': 'Needed Trades',
     'trades.desc': 'Execute the orders from top to bottom. Sales come first so that their proceeds are available for the purchases.',
+    'trades.savePdf': 'Save as PDF',
     'trades.none': 'No orders needed. Your portfolio already matches the desired allocation.',
     'trades.step': 'Step',
     'trades.order': 'Order',
@@ -155,7 +157,7 @@
       '<p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is the secure and reliable provision of the website. Data may be transferred to the USA. Information on the storage period and the basis for the transfer can be found in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>.</p>' +
       '<h3>3. Calculator entries and local storage</h3>' +
       '<p>Your entries are processed in your browser only and are not transmitted. As soon as you change entries or settings, they are saved in the local storage of your browser so that they are available on your next visit. This covers assets, weights, settings, language and appearance. The storage is necessary for this function requested by you (section 25(2) no. 2 TDDDG).</p>' +
-      '<p>The data is kept until you delete it in your browser settings. “Reset” removes your assets and weights. Export and import also take place on your device only.</p>' +
+      '<p>The data is kept until you delete it in your browser settings. “Reset” removes your assets and weights. Export, import and the creation of PDF files also take place on your device only.</p>' +
       '<h3>4. No cookies, no tracking</h3>' +
       '<p>The operator uses no cookies, no analytics or advertising services and no embedded third-party content. The typeface is delivered together with the website and is not loaded from a third party.</p>' +
       '<h3>5. Contact by email</h3>' +
@@ -229,6 +231,7 @@
 
     'result.title': 'Ergebnis',
     'result.desc': 'Wird bei jeder Änderung automatisch aktualisiert.',
+    'result.hint': 'Schätzung, keine Anlageberatung.',
     'kpi.current': 'Aktueller Wert',
     'kpi.currentNote': 'Summe aus Schritt 2',
     'kpi.cashFlow': 'Einzahlung / Entnahme',
@@ -247,6 +250,7 @@
 
     'trades.title': 'Notwendige Trades',
     'trades.desc': 'Führen Sie die Orders von oben nach unten aus. Verkäufe stehen zuerst, damit deren Erlös für die Käufe zur Verfügung steht.',
+    'trades.savePdf': 'Als PDF speichern',
     'trades.none': 'Keine Orders nötig. Ihr Portfolio entspricht bereits der Wunsch-Allokation.',
     'trades.step': 'Schritt',
     'trades.order': 'Order',
@@ -322,7 +326,7 @@
       '<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Webseite. Dabei können Daten in die USA übertragen werden. Angaben zur Speicherdauer und zu den Grundlagen der Übermittlung enthält die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>' +
       '<h3>3. Eingaben im Rechner und lokale Speicherung</h3>' +
       '<p>Ihre Eingaben werden ausschließlich in Ihrem Browser verarbeitet und nicht übertragen. Sobald Sie Eingaben oder Einstellungen ändern, werden diese im lokalen Speicher Ihres Browsers (Local Storage) abgelegt, damit sie beim nächsten Besuch wieder verfügbar sind. Gespeichert werden Assets, Gewichtungen, Einstellungen, Sprache und Darstellung. Die Speicherung ist für diese von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>' +
-      '<p>Die Daten bleiben gespeichert, bis Sie sie in den Einstellungen Ihres Browsers löschen. Mit „Zurücksetzen“ entfernen Sie Ihre Assets und Gewichtungen. Auch Export und Import finden nur auf Ihrem Gerät statt.</p>' +
+      '<p>Die Daten bleiben gespeichert, bis Sie sie in den Einstellungen Ihres Browsers löschen. Mit „Zurücksetzen“ entfernen Sie Ihre Assets und Gewichtungen. Auch Export, Import und das Erstellen von PDF-Dateien finden nur auf Ihrem Gerät statt.</p>' +
       '<h3>4. Keine Cookies, kein Tracking</h3>' +
       '<p>Der Betreiber setzt keine Cookies, keine Analyse- oder Werbedienste und keine eingebetteten Inhalte Dritter ein. Die Schriftart wird zusammen mit der Webseite ausgeliefert und nicht von einem Drittanbieter geladen.</p>' +
       '<h3>5. Kontakt per E-Mail</h3>' +
