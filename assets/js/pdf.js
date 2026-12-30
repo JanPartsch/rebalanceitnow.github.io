@@ -1,4 +1,4 @@
-// Minimal PDF writer for text, lines and rectangles. It runs entirely in the browser.
+// Minimal PDF writer for text, lines, rectangles and images. It runs entirely in the browser.
 (function (global) {
   'use strict';
 
@@ -94,6 +94,7 @@
   // Coordinates start at the top left corner of the page.
   function create(title) {
     const pages = [];
+    const images = [];
     const draw = (command) => pages[pages.length - 1].push(command);
 
     function addPage() {
@@ -115,9 +116,26 @@
       draw(`${color(fill)} rg ${x} ${(PAGE_HEIGHT - y - h).toFixed(2)} ${w} ${h} re f`);
     }
 
+    // Draws an <img> element on white, because JPEG has no transparency.
+    function image(element, x, y, w, h) {
+      const canvas = document.createElement('canvas');
+      canvas.width = element.naturalWidth;
+      canvas.height = element.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(element, 0, 0);
+      const bytes = atob(canvas.toDataURL('image/jpeg', 0.95).split(',')[1]);
+      const hex = Array.from(bytes, (byte) => byte.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+      images.push({ width: canvas.width, height: canvas.height, data: `${hex}>` });
+      draw(`q ${w} 0 0 ${h} ${x} ${(PAGE_HEIGHT - y - h).toFixed(2)} cm /I${images.length} Do Q`);
+    }
+
     function toBlob() {
       const hexTitle = Array.from({ length: title.length }, (_, i) => title.charCodeAt(i).toString(16).padStart(4, '0')).join('');
       const pageIds = pages.map((_, index) => 6 + index * 2);
+      const firstImageId = 6 + pages.length * 2;
+      const imageRefs = images.map((_, index) => `/I${index + 1} ${firstImageId + index} 0 R`).join(' ');
       const objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',
         `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pages.length} >>`,
@@ -129,8 +147,15 @@
         const stream = commands.join('\n');
         objects.push(
           `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_WIDTH} ${PAGE_HEIGHT}] ` +
-          `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageIds[index] + 1} 0 R >>`,
+          `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${imageRefs} >> >> /Contents ${pageIds[index] + 1} 0 R >>`,
           `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
+        );
+      });
+
+      images.forEach(({ width: w, height: h, data }) => {
+        objects.push(
+          `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 ` +
+          `/Filter [/ASCIIHexDecode /DCTDecode] /Length ${data.length} >>\nstream\n${data}\nendstream`
         );
       });
 
@@ -148,7 +173,7 @@
       return new Blob([file], { type: 'application/pdf' });
     }
 
-    return { addPage, text, line, rect, toBlob };
+    return { addPage, text, line, rect, image, toBlob };
   }
 
   global.Pdf = { PAGE_WIDTH, PAGE_HEIGHT, create, width, fit, wrap };
